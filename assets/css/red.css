@@ -195,3 +195,23 @@
 .r-end .mlink span{font-size:36px}
 .r-end .mlink b{font-size:21px;font-weight:600;color:#9a5a5e}
 .r-end .mlink i{font-style:normal;width:56px;height:56px;border-radius:50%;background:#c8161d;color:#fff;display:grid;place-items:center;font-size:30px}
+
+/* Main deck: presentation focused on MSP System 01 */
+.r-cover .stack-01 .sc{top:110px;height:455px;padding:42px 40px;justify-content:center;gap:22px}
+.r-cover .stack-01 .sc b{font-size:142px}
+.r-cover .stack-01 .sc span{font-size:43px;line-height:1.28}
+.r-cover .stack-01 .sc small{font-size:19px;font-weight:500;letter-spacing:.015em}
+.r-ag .ags{top:180px;grid-template-columns:repeat(2,minmax(0,1fr));gap:25px}
+.r-ag .ag{height:375px;padding:35px 38px}
+.r-ag .ag b{font-size:31px}
+.r-ag .ag p{font-size:25px}
+.r-dash .ds{grid-template-columns:1fr}
+.r-dash .ds article{height:350px;padding:32px 42px}
+.r-dash .ds h4{font-size:43px}
+.r-dash .ds p{font-size:29px}
+.r-dash .ds .path{font-size:24px}
+.r-dash .rf{top:550px;padding:34px 42px}
+.r-dash .rf ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:25px}
+.r-dash .rf li{font-size:23px}
+.r-dash .rf li b{font-size:25px}
+.r-sec .cts{grid-template-columns:repeat(3,minmax(0,1fr))}
