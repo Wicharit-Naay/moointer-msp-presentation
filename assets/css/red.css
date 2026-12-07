@@ -189,3 +189,9 @@
 .r-clip .cm b{font-size:34px;color:#5c1015}
 .r-clip .cd{font-size:22px;color:#c8161d;font-weight:600;border:2px solid #f2c4bf;border-radius:999px;padding:4px 14px;background:#fff}
 .r-clip .cm p{margin:0;font-size:22px;color:#5b3a3c;flex:1;text-align:right}
+.r-end .mlink{position:absolute;left:0;right:0;top:870px;text-align:center}
+.r-end .mlink a{display:inline-flex;align-items:center;gap:16px;height:84px;padding:0 20px 0 30px;border-radius:999px;background:#fff;border:3px solid #c8161d;color:#c8161d;font-size:32px;font-weight:700;text-decoration:none;box-shadow:0 16px 36px rgba(200,22,29,.22);transition:transform .2s,box-shadow .2s;pointer-events:auto}
+.r-end .mlink a:hover{transform:translateY(-3px);box-shadow:0 22px 44px rgba(200,22,29,.3)}
+.r-end .mlink span{font-size:36px}
+.r-end .mlink b{font-size:21px;font-weight:600;color:#9a5a5e}
+.r-end .mlink i{font-style:normal;width:56px;height:56px;border-radius:50%;background:#c8161d;color:#fff;display:grid;place-items:center;font-size:30px}
