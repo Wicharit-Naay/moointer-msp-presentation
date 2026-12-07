@@ -7,7 +7,7 @@
 <link rel="preload" href="assets/fonts/prompt-thai-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css?v=1">
 <link rel="stylesheet" href="assets/css/red.css?v=7">
-<link rel="stylesheet" href="assets/css/manual.css?v=1">
+<link rel="stylesheet" href="assets/css/manual.css?v=2">
 </head>
 <body>
 <div class="progress" aria-hidden="true"><i id="bar"></i></div>
@@ -42,6 +42,7 @@
     <a href="#slide-21" class="rv" style="--d:450"><span class="mm-n">บทที่ 3</span><h3>ผู้บริหาร</h3><span class="mm-w">📱 ใช้ LINE</span>
       <ol><li>เปิดรายงานจากเมนู</li><li>การ์ดรายงานและตัวกรอง</li><li>Dashboard 5 แท็บ</li><li>อ่านสัญญาณเตือน</li></ol><div class="mm-go">ไปบทที่ 3 →</div></a>
   </div>
+  <button class="m-print rv" style="--d:650" onclick="window.print()">🖨 พิมพ์ / บันทึกเป็น PDF ทั้งเล่ม</button>
   <p class="m-note rv" style="--d:600">กด <b>G</b> หรือปุ่มตารางมุมขวาล่าง เพื่อดูทุกหน้า · กด <b>P</b> เพื่อเขียนบนสไลด์ · <b>Z</b> เพื่อซูม</p>
 </section>
 
@@ -379,8 +380,9 @@
   <i class="sep"></i>
   <button id="ovBtn" aria-label="ภาพรวมสไลด์ (O)"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button>
   <button id="fsBtn" aria-label="เต็มจอ (F)"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
+  <button id="printBtn" aria-label="พิมพ์ / บันทึก PDF" title="พิมพ์ / บันทึก PDF"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="7" rx="1"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/></svg></button>
 </nav>
-<div class="brand">MSP · AI Accounting Project — ← → เลื่อน · F เต็มจอ · O ภาพรวม · P ปากกา · Z ซูม</div>
+<div class="brand">คู่มือ MooInter Sale Dashboard — ← → เลื่อน · F เต็มจอ · O ภาพรวม · P ปากกา · Z ซูม</div>
 <div class="pal" id="pal" role="toolbar" aria-label="เครื่องมือปากกา">
   <button class="sw on" data-c="#ff3b30" style="--c:#ff3b30" aria-label="สีแดง"></button>
   <button class="sw" data-c="#1f63d6" style="--c:#1f63d6" aria-label="สีน้ำเงิน"></button>
@@ -402,6 +404,6 @@
   <h2>ภาพรวมสไลด์ — เลือกหน้าที่ต้องการนำเสนอ</h2>
   <div class="grid" id="grid"></div>
 </div>
-<script src="assets/js/app.js?v=3"></script>
+<script src="assets/js/app.js?v=4"></script>
 </body>
 </html>

@@ -104,3 +104,26 @@
 .m-clip .cv{position:absolute;left:280px;top:150px;width:1360px;height:765px;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 30px 60px rgba(200,22,29,.18),0 0 0 8px #fff}
 .m-clip .cv video{width:100%;height:100%;object-fit:contain;display:block}
 .m-clip .cm{position:absolute;left:280px;top:950px;width:1360px;text-align:center;font-size:24px;color:#8a1a20;font-weight:600}
+
+/* print button on contents slide */
+.m-print{position:absolute;left:50%;top:820px;transform:translateX(-50%);height:64px;padding:0 34px;border:0;border-radius:999px;background:#c8161d;color:#fff;font:700 26px Prompt,sans-serif;cursor:pointer;box-shadow:0 14px 30px rgba(200,22,29,.28)}
+.m-print.rv{transform:translateX(-50%)}
+.m-print:hover{background:#a3121a}
+.m-note{top:930px}
+.print-poster{display:none}
+
+/* ===== print / save as PDF: one slide per landscape page ===== */
+@page{size:1920px 1080px;margin:0}
+@media print{
+  html,body{height:auto!important;overflow:visible!important;background:#fff!important}
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  .progress,.hint,.ctrl,.brand,.pal,.zpill,.ovw,#penOff,.ink,.m-print,.m-note{display:none!important}
+  .viewport{position:static!important;overflow:visible!important;width:auto!important;height:auto!important}
+  .stage{position:static!important;transform:none!important;width:1920px!important;height:auto!important;overflow:visible!important;box-shadow:none!important;background:#fff}
+  .zoomer{position:static!important;transform:none!important;width:1920px!important;height:auto!important}
+  .slide{position:relative!important;inset:auto!important;width:1920px;height:1080px;opacity:1!important;visibility:visible!important;transform:none!important;transition:none!important;break-after:page;page-break-after:always}
+  .slide:last-of-type{break-after:auto;page-break-after:auto}
+  .rv,.on .rv,.mm-co{opacity:1!important;animation:none!important}
+  .m-clip video{display:none!important}
+  .print-poster{display:block;width:100%;height:100%;object-fit:contain}
+}

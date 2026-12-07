@@ -100,6 +100,10 @@ async function toggleFS() {
   } catch (e) { flash('เบราว์เซอร์นี้ไม่อนุญาตโหมดเต็มจอในหน้านี้'); }
 }
 $('#fsBtn').addEventListener('click', toggleFS);
+/* print / save as PDF: posters stand in for videos, every slide gets a page */
+$$('video').forEach(v => { if (v.poster) { const im = new Image(); im.src = v.poster; im.alt = ''; im.className = 'print-poster'; v.after(im); } });
+const pb = $('#printBtn'); if (pb) pb.addEventListener('click', () => window.print());
+addEventListener('beforeprint', () => { $$('video').forEach(v => { if (!v.paused) v.pause(); }); });
 function flash(msg) { const h = $('#hint'); h.textContent = msg; h.style.display = 'block'; clearTimeout(flash.t); flash.t = setTimeout(() => { h.style.display = ''; h.textContent = 'หมุนจอเป็นแนวนอนเพื่อการแสดงผลที่ดีที่สุด'; }, 2600); }
 
 /* overview */
