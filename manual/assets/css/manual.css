@@ -127,3 +127,35 @@
   .m-clip video{display:none!important}
   .print-poster{display:block;width:100%;height:100%;object-fit:contain}
 }
+
+/* Keep the cover balanced after removing the example phone. */
+.slide.m-cover .cv{left:120px;right:120px;top:112px;width:auto;text-align:center}
+.m-cover .logos{justify-content:center}
+.m-cover h1{font-size:88px}
+.m-cover .sub{font-size:30px}
+.m-cover .m-roles{justify-content:center}
+.m-cover .m-roles a{text-align:left;min-width:290px}
+.m-roles i{flex:none}
+.m-toc a{display:flex;min-width:0;flex-direction:column;align-items:flex-start}
+.m-toc ol{font-size:23px;line-height:1.55;margin-bottom:14px}
+.m-toc .mm-go{margin-top:auto}
+.m-flow{display:grid;grid-template-columns:minmax(0,1fr) 70px minmax(0,1fr) 70px minmax(0,1fr) 70px minmax(0,1fr)}
+.m-flow .mm-ar{width:auto}
+.m-flow .mm-st{min-width:0}
+
+/* Three-slide Admin chapter: two review screens and one setup screen. */
+.compact-kicker{position:absolute;left:110px;top:150px;color:#8a1a20;font-size:24px;font-weight:700;margin:0}
+.compact-wide,.compact-twin{position:absolute;left:110px;top:222px;width:1700px;display:grid;gap:35px}
+.compact-wide{grid-template-columns:1.76fr 1fr;align-items:start}
+.compact-wide>img,.compact-twin img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#f4f5fa;border:5px solid #fff;border-radius:22px;box-shadow:0 20px 35px rgba(120,20,26,.12)}
+.compact-wide aside,.compact-twin article{background:#fff;padding:28px 30px;border-radius:24px;border:2px solid #f2d4d3}
+.compact-wide h3,.compact-twin h3{margin:0 0 18px;color:#711318;font-size:33px}
+.compact-wide ol,.compact-twin ul{margin:0;padding-left:33px}
+.compact-wide li,.compact-twin li{font-size:22px;line-height:1.45;color:#59383a;margin-bottom:13px}
+.compact-wide li b,.compact-twin li b{display:block;font-size:24px;color:#591419}
+.compact-wide li:last-child,.compact-twin li:last-child{margin-bottom:0}
+.compact-twin{grid-template-columns:1fr 1fr}
+.compact-twin img{height:315px;margin-bottom:16px}
+.compact-demo{position:absolute;left:110px;top:875px;padding:10px 23px;background:#a81c24;color:#fff;text-decoration:none;border-radius:999px;font-size:22px;font-weight:700}
+.compact-demo:focus-visible{outline:4px solid #581014;outline-offset:4px}
+.compact-compare article p{font-size:26px;line-height:1.5}
