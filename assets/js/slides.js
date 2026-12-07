@@ -39,30 +39,26 @@ FLOWS.forEach((f, idx) => {
   }
 });
 slot.remove();
-{ // subtitles shown in a bar under the video, not over the phone screen
-  const v = document.getElementById('demo'), cap = document.getElementById('cap');
-  const tr = v && v.textTracks && v.textTracks[0];
-  if (tr) {
-    tr.mode = 'hidden';
-    // voice: the browser's own Thai text-to-speech reads each subtitle (free, no file needed)
-    const btn = document.getElementById('voiceBtn'), ss = window.speechSynthesis;
-    let voiceOn = false, thVoice = null;
-    const pick = () => { const vs = (ss ? ss.getVoices() : []).filter(x => /^th/i.test(x.lang));
-      const score = x => (/natural|neural|online/i.test(x.name) ? 4 : 0) + (/premwadee|niwat|achara/i.test(x.name) ? 2 : 0) + (/google/i.test(x.name) ? 1 : 0);
-      vs.sort((a, b) => score(b) - score(a)); thVoice = vs[0] || null; };
-    if (ss) { pick(); ss.onvoiceschanged = pick; } else btn.hidden = true;
-    const NARR = ["เริ่มต้นง่าย ๆ เพียงเปิดห้องแชต มูอินเตอร์ เอไอ ในไลน์ แล้วแตะเมนู เริ่มกะ", "ระบบจะเชื่อมบัญชีไลน์ของพนักงาน เข้ากับสาขาให้โดยอัตโนมัติ", "จากนั้น เลือกเครื่องพีโอเอส ที่ใช้งานในกะนี้", "เลือกชื่อพนักงานและช่วงกะ เพื่อให้ทุกเอกสาร ผูกกับผู้รับผิดชอบ และช่วงเวลาที่ถูกต้อง", "ต่อมา ถ่ายรูปเอกสารปิดกะส่งเข้าแชต ทั้งใบปิดการขาย สลิปอีดีซี และถุงเงิน", "เอไอจะจำแนกประเภทเอกสาร และอ่านตัวเลขให้โดยอัตโนมัติ", "ระบบสรุปยอดให้ตรวจสอบ หากยอดที่ส่งไม่ตรงกับบิล ระบบจะแจ้งเตือนทันที", "หากมีรายการที่ต้องชี้แจง เช่น ยอดคืนเงินสดลูกค้า พนักงานสามารถตอบผ่านแชตได้ทันที", "ทุกตัวเลข ตรวจย้อนกลับไปถึงเอกสารต้นทางได้ ฝ่ายบัญชีจึงตรวจเฉพาะรายการที่ผิดปกติเท่านั้น", "เมื่อข้อมูลครบถ้วนและถูกต้อง กดยืนยันส่งเอกสาร", "พนักงานจะได้รับใบส่งเงินแคชเชียร์ทันที", "หลังส่งครบ ข้อมูลจะเข้าสู่แดชบอร์ดของฝ่ายบัญชีและผู้บริหารตามรอบที่สาขาส่งเอกสาร"];
-    const lineFor = c => { const i = Array.prototype.indexOf.call(tr.cues, c); return NARR[i] || c.text; };
-    const say = t => { if (!voiceOn || !ss || !t) return; const u = new SpeechSynthesisUtterance(t.replace(/\n/g, ' ')); u.pitch = 1; u.lang = 'th-TH'; if (thVoice) u.voice = thVoice; u.rate = (thVoice && /natural|online/i.test(thVoice.name)) ? 1.05 : 1.0; ss.speak(u); };
-    btn.addEventListener('click', () => {
-      voiceOn = !voiceOn; btn.classList.toggle('on', voiceOn); btn.setAttribute('aria-pressed', voiceOn);
-      btn.querySelector('span').textContent = voiceOn ? 'ปิดเสียงพากย์' : 'เปิดเสียงพากย์';
-      if (voiceOn) { if (!thVoice) pick(); const c = tr.activeCues && tr.activeCues[0]; if (c) { ss.cancel(); say(lineFor(c)); } v.play().catch(() => {}); } else if (ss) ss.cancel();
-    });
-    v.addEventListener('pause', () => { if (ss) ss.cancel(); });
-    tr.addEventListener('cuechange', () => { const c = tr.activeCues && tr.activeCues[0]; cap.textContent = c ? c.text : ''; cap.classList.toggle('on', !!c); if (c) say(lineFor(c)); });
-    v.addEventListener('seeking', () => { if (ss) ss.cancel(); });
-  }
+// The edited MP4 carries the approved captions and Thai narration.
+const demoVideo = document.getElementById('demo');
+const voiceButton = document.getElementById('voiceBtn');
+function syncVoiceControl() {
+  const on = !demoVideo.muted && demoVideo.volume > 0;
+  voiceButton.classList.toggle('on', on);
+  voiceButton.setAttribute('aria-pressed', String(on));
+  voiceButton.querySelector('span').textContent = on ? 'ปิดเสียงพากย์' : 'เปิดเสียงพากย์';
 }
+demoVideo.addEventListener('volumechange', syncVoiceControl);
+voiceButton.addEventListener('click', () => {
+  const wasOn = !demoVideo.muted && demoVideo.volume > 0;
+  if (wasOn) demoVideo.muted = true;
+  else {
+    if (demoVideo.volume === 0) demoVideo.volume = 1;
+    demoVideo.muted = false;
+    demoVideo.play().catch(() => {});
+  }
+  syncVoiceControl();
+});
+syncVoiceControl();
 document.getElementById('demoTpl').remove();
 }

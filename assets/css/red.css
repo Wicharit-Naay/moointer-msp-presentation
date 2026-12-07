@@ -106,7 +106,7 @@
 .steps p{margin:6px 0 0;font-size:20px;line-height:1.5;color:var(--txt)}
 
 /* demo */
-.r-demo .vid{left:384px;top:220px;width:1152px;height:648px;box-shadow:0 30px 60px rgba(200,22,29,.18),0 0 0 8px #fff}
+.r-demo .vid{left:384px;top:220px;width:1152px;height:749px;box-shadow:0 30px 60px rgba(200,22,29,.18),0 0 0 8px #fff}
 .r-demo .vid video{object-fit:contain}
 
 /* agents */
