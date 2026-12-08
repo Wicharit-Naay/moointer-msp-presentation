@@ -281,3 +281,17 @@
 .route .ring{fill:none;stroke:#c8161d;stroke-width:4;animation:rRing 1s ease-out forwards}
 @keyframes rRing{from{r:46px;opacity:.9}to{r:86px;opacity:0}}
 .route.static .st,.route.static .rjg{opacity:1}
+/* concise version of slide 3 */
+.cvx{top:190px;height:760px;grid-template-columns:1fr 60px 1fr 60px .85fr}
+.cvx article{padding:44px 42px;justify-content:flex-start}
+.cvx h4{font-size:42px;margin-bottom:38px}
+.cvx h4 i{width:64px;height:64px;font-size:32px}
+.cvx .cv-now dl{grid-template-columns:150px 1fr;row-gap:24px}
+.cvx .cv-now dt{font-size:29px;padding-top:16px}
+.cvx .cv-now dd{font-size:28px;padding:16px 20px}
+.cvx .cv-pb li{font-size:29px;padding:13px 0 13px 36px}
+.cvx .cv-pb li::before{top:27px;width:14px;height:14px}
+.cvx .kpi30{margin:0;display:flex;align-items:baseline;gap:14px;color:#fff3b0}
+.cvx .kpi30 b{font-size:170px;line-height:1;font-weight:800}
+.cvx .kpi30 span{font-size:52px;font-weight:800}
+.cvx .cv-goal .big{margin-top:26px;font-size:31px;line-height:1.5}
