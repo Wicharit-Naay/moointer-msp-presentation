@@ -42,6 +42,39 @@ document.querySelectorAll('video.clip').forEach(v => {
     .observe(sl, { attributes: true, attributeFilter: ['class'] });
 });
 
+/* route animation: a dot travels the work route and lights each step */
+document.querySelectorAll('svg.route').forEach(svg => {
+  const sl = svg.closest('.slide'), main = svg.querySelector('.rprog'), L = main.getTotalLength();
+  const rjPath = svg.querySelector('.rj'), RL = rjPath.getTotalLength(), rjg = svg.querySelector('.rjg');
+  const dot = svg.querySelector('.dot:not(.rjd)'), rd = svg.querySelector('.rjd');
+  const steps = [...svg.querySelectorAll('.st')].map(e => ({ e, at: +e.dataset.at })).sort((a, b) => a.at - b.at);
+  const ai4 = +svg.querySelector('#rAi4').dataset.at + 240, n2 = svg.querySelectorAll('.nd')[1];
+  const SPEED = 420; let raf = 0, t0 = 0, run = 0;
+  main.style.strokeDasharray = L; 
+  const ring = g => { const m = g.transform.baseVal.consolidate().matrix, c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('class', 'ring'); c.setAttribute('cx', m.e); c.setAttribute('cy', m.f); c.setAttribute('r', 46); svg.insertBefore(c, dot); setTimeout(() => c.remove(), 1100); };
+  const reset = () => { steps.forEach(s => s.e.classList.remove('lit')); rjg.classList.remove('lit'); main.style.strokeDashoffset = L; dot.style.opacity = rd.style.opacity = 0; };
+  const put = (c, p) => { c.setAttribute('cx', p.x); c.setAttribute('cy', p.y); };
+  // timeline: travel to AI step 4, run the reject loop, then travel to the end
+  const tA = ai4 / SPEED, tR = 1.6, tB = (L - ai4) / SPEED, total = tA + tR + 0.3 + tB + 2.2;
+  const frame = now => {
+    const t = ((now - t0) / 1000) % total; if (t < 0.05 && run++) reset();
+    let d, inR = false;
+    if (t < tA) d = t * SPEED;
+    else if (t < tA + tR) { d = ai4; inR = true; const k = (t - tA) / tR; rjg.classList.add('lit'); rd.style.opacity = 1; put(rd, rjPath.getPointAtLength(k * RL)); if (k > .97 && !n2.dataset.r) { n2.dataset.r = 1; ring(n2); } }
+    else if (t < tA + tR + 0.3) { d = ai4; rd.style.opacity = 0; }
+    else d = Math.min(L, ai4 + (t - tA - tR - 0.3) * SPEED);
+    if (!inR) delete n2.dataset.r;
+    main.style.strokeDashoffset = L - d; dot.style.opacity = d < L ? 1 : 0; put(dot, main.getPointAtLength(d));
+    steps.forEach(s => { if (d >= s.at && !s.e.classList.contains('lit')) { s.e.classList.add('lit'); if (s.e.classList.contains('nd')) ring(s.e); } });
+    raf = requestAnimationFrame(frame);
+  };
+  const start = () => { cancelAnimationFrame(raf); if (reduce) { svg.classList.add('static'); main.style.strokeDashoffset = 0; return; } reset(); run = 0; t0 = performance.now(); raf = requestAnimationFrame(frame); };
+  new MutationObserver(() => sl.classList.contains('on') ? start() : cancelAnimationFrame(raf)).observe(sl, { attributes: true, attributeFilter: ['class'] });
+  if (sl.classList.contains('on')) start();
+  addEventListener('beforeprint', () => { cancelAnimationFrame(raf); svg.classList.add('static'); main.style.strokeDashoffset = 0; dot.style.opacity = rd.style.opacity = 0; });
+});
+
 /* ---------- count-up ---------- */
 function countUp(sec) {
   $$('[data-count]', sec).forEach(el => {

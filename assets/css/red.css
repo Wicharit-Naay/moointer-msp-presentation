@@ -247,7 +247,7 @@
 /* work route (rebuilt from the flow animation) */
 .route{position:absolute;left:110px;top:190px;width:1700px;height:800px;font-family:Prompt,sans-serif}
 .route .rl{fill:none;stroke:#f6cdc8;stroke-width:12;stroke-linecap:round}
-.route .rl.flow{stroke:#c8161d;stroke-width:4;stroke-dasharray:14 16;animation:routeFlow 1.4s linear infinite}
+
 @keyframes routeFlow{to{stroke-dashoffset:-30}}
 .route .ra{fill:none;stroke:#c8161d;stroke-width:4}
 .route .rj{fill:none;stroke:#e0646a;stroke-width:3;stroke-dasharray:9 8}
@@ -271,3 +271,13 @@
 .route .tri{fill:#c8161d}.route .rjh{fill:#e0646a}
 .route .tt{font-size:29px}
 .route .m{font-size:26px}
+/* route: step-by-step reveal driven by app.js */
+.route .rprog{fill:none;stroke:#c8161d;stroke-width:5;stroke-linecap:round}
+.route .st{opacity:.2;transition:opacity .45s}
+.route .st.lit{opacity:1}
+.route .rjg{opacity:.2;transition:opacity .45s}.route .rjg.lit{opacity:1}
+.route .dot{fill:#c8161d;opacity:0;filter:drop-shadow(0 0 6px rgba(200,22,29,.6))}
+.route .dot.rjd{fill:#e0646a}
+.route .ring{fill:none;stroke:#c8161d;stroke-width:4;animation:rRing 1s ease-out forwards}
+@keyframes rRing{from{r:46px;opacity:.9}to{r:86px;opacity:0}}
+.route.static .st,.route.static .rjg{opacity:1}
