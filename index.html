@@ -6,7 +6,7 @@
 <title>MSP · ระบบ 01 ระบบบริหารยอดขายเครือ MSP</title>
 <link rel="preload" href="assets/fonts/prompt-thai-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css?v=1">
-<link rel="stylesheet" href="assets/css/red.css?v=11">
+<link rel="stylesheet" href="assets/css/red.css?v=14">
 </head>
 <body>
 <div class="progress" aria-hidden="true"><i id="bar"></i></div>
@@ -45,13 +45,66 @@
   </div>
 </section>
 
-<section class="slide r-ab" data-title="วันนี้ → ระบบใหม่">
-  <header class="hd" data-t="กระบวนการ: วันนี้ → ระบบใหม่"></header>
+<section class="slide r-cv" data-title="สภาพปัจจุบัน ปัญหา และผลลัพธ์ที่ต้องการ">
+  <header class="hd" data-t="ปัจจุบัน ปัญหา และเป้าหมาย"></header>
   <img class="moo rv f" style="--d:300" src="assets/img/moo-inter-logo.webp" alt="หมูอินเตอร์">
-  <div class="abh"><span></span><b class="was">วันนี้ (As-Is)</b><b class="now">ระบบใหม่ (To-Be)</b></div>
-  <div class="abr rv" style="--d:200"><i>1</i><div class="was"><h5>ส่งเอกสารปิดกะ</h5><p>ถ่ายภาพเอกสารแล้วส่งผ่าน Discord และ LINE</p></div><em>→</em><div class="now"><p>สาขาส่งผ่าน <b>Moointer AI</b> ช่องทางเดียว จัดเก็บตามสาขา วัน และกะ</p></div></div>
-  <div class="abr rv" style="--d:400"><i>2</i><div class="was"><h5>ตรวจและกระทบยอด</h5><p>ฝ่ายบัญชีตรวจเอกสารทีละใบ และมักพบผลต่างภายหลัง</p></div><em>→</em><div class="now"><p><b>AI ช่วยกระทบยอดรายกะ</b> และแยกรายการผิดปกติให้บุคลากรตรวจ</p></div></div>
-  <div class="abr rv" style="--d:600"><i>3</i><div class="was"><h5>เตรียมข้อมูลนำเข้า</h5><p>ฝ่ายบัญชีคีย์ข้อมูลจากเอกสารลง Formula ทีละใบ</p></div><em>→</em><div class="now"><p><b>ระบบเตรียมไฟล์นำเข้า Formula และ Excel</b> โดยมีบุคลากรตรวจและอนุมัติ</p></div></div>
+  <div class="cvg">
+    <article class="cv-now rv" style="--d:150">
+      <h4><i>1</i>ปัจจุบันแต่ละฝ่ายทำงานอย่างไร</h4>
+      <dl>
+        <dt>สาขา</dt><dd>นำข้อมูลจากเอกสาร 5 ชนิดหลักมากรอกใบส่งเงินแคชเชียร์ และส่งผ่าน LINE และ Discord</dd>
+        <dt>ฝ่ายบัญชี</dt><dd>อ่านเอกสารทีละใบ แล้วกรอกลง Excel แยกตามเดือนและสาขา</dd>
+        <dt>ผู้บริหาร</dt><dd>รอรายงานภาพรวม ณ วันสิ้นเดือน</dd>
+      </dl>
+      <p class="vol">ปริมาณงาน: 30 สาขา × 2 กะ = <b>60 ใบต่อวัน</b></p>
+    </article>
+    <div class="cv-ar rv" style="--d:300">→</div>
+    <article class="cv-pb rv" style="--d:350">
+      <h4><i>2</i>ปัญหาและสาเหตุ</h4>
+      <ul>
+        <li>ทราบช้าว่าเงินขาดหรือเกิน</li>
+        <li>เอกสารสูญหาย</li>
+        <li>ไม่ทราบว่าสาขาใดยังไม่ส่งเอกสาร</li>
+        <li>ตัวเลขที่บันทึกผิดเพียงหลักเดียวอาจไม่มีผู้สังเกตพบ</li>
+        <li>ฝากเงินรวมกันโดยไม่แยกเครื่อง POS และกะ ทำให้บางเครื่องมียอดขาด บางเครื่องมียอดเกิน</li>
+      </ul>
+      <p class="cause"><b>สาเหตุหลัก:</b> ข้อมูลถูกคัดลอกด้วยมือหลายรอบ และตรวจสอบหลังจากงานผ่านไปแล้ว</p>
+    </article>
+    <div class="cv-ar rv" style="--d:500">→</div>
+    <article class="cv-goal rv" style="--d:550">
+      <h4><i>3</i>ผลลัพธ์ที่ต้องการ</h4>
+      <p class="big">ทราบเงินขาดหรือเกินภายในกะ และทราบยอดขายรวมและยอดขายจำแนกตามสาขา <b>ภายใน 30 นาที</b> หลังเอกสารครบ</p>
+      <p class="own"><small>เจ้าของกระบวนการ</small>ฝ่ายบัญชีรับ</p>
+    </article>
+  </div>
+</section>
+
+<section class="slide r-route" data-title="เส้นทางงานและผู้เกี่ยวข้อง">
+  <header class="hd" data-t="เส้นทางงานและผู้เกี่ยวข้อง"></header>
+  <img class="moo rv f" style="--d:300" src="assets/img/moo-inter-logo.webp" alt="หมูอินเตอร์">
+  <svg class="route" viewBox="0 0 1700 800" role="img" aria-label="เส้นทางงานตั้งแต่เริ่มกะจนถึงผู้บริหารดูภาพรวม">
+    <defs>
+      <g id="pp"><circle r="46" fill="#5c1015"/><circle cy="-12" r="13" fill="none" stroke="#fff" stroke-width="5"/><path d="M-22 22a22 20 0 0 1 44 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>
+    </defs>
+    <path class="rl" d="M130 230 H1360 H1500 A170 170 0 0 1 1500 570 H130"/>
+    <path class="rl flow" d="M130 230 H1360 H1500 A170 170 0 0 1 1500 570 H130"/>
+    <path class="tri" d="M381 219L399 230L381 241z"/><path class="tri" d="M606 219L624 230L606 241z"/><path class="tri" d="M931 219L949 230L931 241z"/><path class="tri" d="M1253 219L1271 230L1253 241z"/><path class="tri" d="M1271 559L1253 570L1271 581z"/><path class="tri" d="M949 559L931 570L949 581z"/><path class="tri" d="M669 559L651 570L669 581z"/><path class="tri" d="M399 559L381 570L399 581z"/><path class="tri" d="M174 559L156 570L174 581z"/>
+    <path class="rj" d="M1080 292 V440 H520 V352"/><path class="tri rjh" d="M509 362L520 344L531 362z"/>
+    <text class="rjt" x="800" y="480" text-anchor="middle">ไม่ผ่าน → ส่งใหม่</text>
+    <text class="ok" x="1262" y="208" text-anchor="middle">ผ่าน</text>
+    <g class="tm"><rect x="20" y="200" width="130" height="60" rx="30"/><text x="85" y="240" text-anchor="middle">เริ่ม</text></g>
+    <g class="tm"><rect x="20" y="540" width="130" height="60" rx="30"/><text x="85" y="580" text-anchor="middle">จบ</text></g>
+    <g class="nd" transform="translate(260 230)"><use href="#pp"/><circle class="bd" cx="38" cy="-38" r="17"/><text class="bn" x="38" y="-32">1</text><text class="tt" y="-80">เริ่มกะ</text><text class="rs" y="90">แคชเชียร์</text></g>
+    <g class="nd" transform="translate(520 230)"><use href="#pp"/><circle class="bd" cx="38" cy="-38" r="17"/><text class="bn" x="38" y="-32">2</text><text class="tt" y="-80">ส่งเอกสาร 5 ชนิด</text><text class="rs" y="90">แคชเชียร์ · LINE</text></g>
+    <g class="ai" transform="translate(800 230)"><rect x="-120" y="-62" width="240" height="124" rx="20"/><text class="k" y="-14">AI</text><text class="m" y="26">อ่านและแยกเอกสาร</text><text class="n" x="102" y="-38">3</text></g>
+    <g class="ai" transform="translate(1080 230)"><rect x="-120" y="-62" width="240" height="124" rx="20"/><text class="k" y="-14">AI</text><text class="m" y="26">ตรวจเอกสาร</text><text class="n" x="102" y="-38">4</text></g>
+    <g class="nd" transform="translate(1360 230)"><use href="#pp"/><circle class="bd" cx="38" cy="-38" r="17"/><text class="bn" x="38" y="-32">5</text><text class="tt" y="-80">ตรวจยอด POS</text><text class="rs" y="90">แคชเชียร์ · เงินสดนับจริง</text></g>
+    <g class="nd" transform="translate(1360 570)"><use href="#pp"/><circle class="bd" cx="38" cy="-38" r="17"/><text class="bn" x="38" y="-32">6</text><text class="tt" y="110">ยืนยันปิดกะ</text><text class="rs" y="150">แคชเชียร์ · ใบส่งเงิน</text></g>
+    <g class="sy" transform="translate(1080 570)"><rect x="-125" y="-78" width="250" height="156" rx="20"/><text class="k" y="-36">ระบบอัตโนมัติ</text><text class="m" y="4">ประมวลผล</text><text class="s" y="36">คำนวณ · จับคู่เงินฝาก</text><text class="s" y="62">จัดเก็บ · ออกคู่บัญชี</text><text class="n" x="107" y="-54">7</text></g>
+    <g class="nd" transform="translate(800 570)"><use href="#pp"/><circle class="bd" cx="38" cy="-38" r="17"/><text class="bn" x="38" y="-32">8</text><text class="tt" y="110">ตรวจรายการผิดปกติ</text><text class="rs" y="150">ผู้จัดการสาขา · เขต · โซน</text></g>
+    <g class="nd" transform="translate(520 570)"><use href="#pp"/><circle class="bd" cx="38" cy="-38" r="17"/><text class="bn" x="38" y="-32">9</text><text class="tt" y="110">ลงบัญชี · ปิดเดือน</text><text class="rs" y="150">ฝ่ายบัญชี</text></g>
+    <g class="nd" transform="translate(260 570)"><use href="#pp"/><circle class="bd" cx="38" cy="-38" r="17"/><text class="bn" x="38" y="-32">10</text><text class="tt" y="110">ดูภาพรวม</text><text class="rs" y="150">ผู้บริหาร · Admin</text></g>
+  </svg>
 </section>
 
 <section class="slide r-pr" data-title="หลักการออกแบบ">
