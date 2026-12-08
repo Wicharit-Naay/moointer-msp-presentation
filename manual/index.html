@@ -11,7 +11,10 @@
 <style>
 .m-send-docs .rev-doc-pair{position:absolute;left:75px;top:150px;width:750px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .m-send-docs .rev-doc-pair figure{margin:0;min-width:0;text-align:center}
-.m-send-docs .rev-doc-pair img{display:block;width:100%;height:700px;object-fit:contain;box-sizing:border-box;background:#fff;border:6px solid #fff;border-radius:22px;box-shadow:0 18px 40px #5c10152e}
+.m-send-docs .rev-phone{position:relative;box-sizing:border-box;width:343px;max-width:100%;height:700px;margin:0 auto;border-radius:54px;overflow:hidden;box-shadow:0 18px 40px #5c10152e;background:#fff}
+.m-send-docs .rev-phone img{display:block;width:100%;height:100%;object-fit:contain}
+.m-send-docs .rev-phone--card{border:11px solid #10191f}
+.m-send-docs .rev-doc-highlight{position:absolute;left:38.4%;top:58.3%;width:56.8%;height:24.1%;border:5px solid #d21e2a;border-radius:7px;box-shadow:0 0 0 2px rgb(255 255 255 / 80%);pointer-events:none}
 .m-send-docs .rev-doc-pair figcaption{margin-top:13px;font-size:21px;line-height:1.35;font-weight:700;color:#5c1015}
 .m-send-docs .mm-steps.rev-steps{left:875px;top:174px;width:925px}
 .m-send-docs .rev-steps li{font-size:25px;padding-top:15px;padding-bottom:16px}
@@ -154,8 +157,8 @@
   <header class="hd" data-t="1.3 การถ่ายภาพและส่งเอกสาร"></header>
 
   <div class="rev-doc-pair rv z" style="--d:150">
-    <figure><img src="assets/revision/cashier-sent-documents.webp" alt="ตัวอย่างรูปเอกสารปิดกะที่ส่งผ่านห้องแชท LINE"><figcaption>รูปเอกสารที่ส่งใน LINE</figcaption></figure>
-    <figure><img src="assets/revision/cashier-card.webp" alt="ตัวอย่างการ์ดตรวจตัวเลขในแชท Moointer AI แสดงเงินสดในบิล เงินโอนในบิล ยอดฝาก EDC และยอดถุงเงิน"><figcaption>ตัวอย่างการ์ดตรวจตัวเลขใน LINE</figcaption></figure>
+    <figure><div class="rev-phone rev-phone--sent"><img src="assets/revision/cashier-sent-documents.webp" alt="ตัวอย่างรูปเอกสารปิดกะที่ส่งผ่านห้องแชท LINE"><span class="rev-doc-highlight" aria-hidden="true"></span></div><figcaption>รูปเอกสารที่ส่งใน LINE</figcaption></figure>
+    <figure><div class="rev-phone rev-phone--card"><img src="assets/revision/cashier-card.webp" alt="ตัวอย่างการ์ดตรวจตัวเลขในแชท Moointer AI แสดงเงินสดในบิล เงินโอนในบิล ยอดฝาก EDC และยอดถุงเงิน"></div><figcaption>ตัวอย่างการ์ดตรวจตัวเลขใน LINE</figcaption></figure>
   </div>
   <ol class="mm-steps rev-steps">
     <li class="rv" style="--d:250"><b>เตรียมเอกสารของกะ</b>ใบปิดการขายหรือใบปิดกะ (ต้องมีทุกกะ) สลิปฝากเงิน สลิปโอนเงิน สลิป EDC ถุงเงิน และบิลค่าใช้จ่าย (ถ้ามี)</li>
