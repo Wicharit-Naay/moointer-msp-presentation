@@ -1,35 +1,35 @@
-<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#fcf8f5"><title>แบบประเมินระบบบริหารยอดขาย MSP | หมูอินเตอร์</title><link rel="stylesheet" href="./style.css"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://ttaejbnuuvucjdstkdnx.supabase.co; form-action 'none'; base-uri 'none'"><script src="./app.js" defer></script></head>
-<body>
-<header class="mast"><div class="wrap mast-inner"><img src="./logo.webp" alt="หมูอินเตอร์ MSP Interfood"><span class="mast-rule"></span><span>แบบประเมินระบบ <strong>01</strong></span></div></header>
-<main class="wrap layout">
-<aside class="intro" aria-label="เกี่ยวกับแบบประเมิน">
-  <p class="kicker">MSP INTERFOOD</p><h1>แบบประเมิน<br>ระบบบริหารยอดขาย</h1>
-  <p class="intro-copy">ให้คะแนนจากสิ่งที่เห็นหรือทดลองจริง เพื่อรู้ว่าหน้าจอหรือขั้นตอนใดควรปรับก่อน</p>
-  <ol class="steps" aria-label="ความคืบหน้า">
-    <li data-indicator="0" aria-current="step"><span>01</span> ข้อมูลผู้ประเมิน</li><li data-indicator="1"><span>02</span> คำถามกลาง</li><li data-indicator="2"><span>03</span> คำถามเฉพาะบทบาท</li><li data-indicator="3"><span>04</span> ข้อเสนอแนะ</li>
-  </ol>
-</aside>
-<article class="sheet" aria-label="แบบฟอร์ม">
- <p id="alert" role="alert" class="alert" hidden></p>
- <p id="loading" role="status">กำลังโหลดแบบประเมิน…</p>
- <noscript>กรุณาเปิด JavaScript เพื่อกรอกแบบประเมิน</noscript>
- <form id="survey" novalidate hidden>
-  <section data-step="0">
-   <div class="stage-label">ส่วนที่ 1 จาก 4</div><h2 tabindex="-1">ข้อมูลผู้ประเมิน</h2>
-   <fieldset><legend>บทบาทของคุณ <span class="required">จำเป็น</span></legend><div id="roles" class="roles"></div></fieldset>
-   <fieldset><legend>คุณประเมินจากอะไร? <span class="required">จำเป็น</span></legend><div id="modes" class="modes"></div></fieldset>
-   <fieldset><legend>ชื่อ–นามสกุล <small>ไม่บังคับ</small></legend>
-    <p class="helper" id="privacy">เว้นว่างได้ทั้งสองช่อง หากระบุชื่อ ทีมผู้จัดแบบประเมินอาจใช้เพื่อติดตามข้อเสนอแนะ ชื่อจะไม่แสดงในผลสรุป</p>
-    <div class="names"><label>ชื่อ<input name="given_name" autocomplete="given-name" maxlength="80" aria-describedby="privacy"></label><label>นามสกุล<input name="family_name" autocomplete="family-name" maxlength="80" aria-describedby="privacy"></label></div>
-   </fieldset>
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f0ed"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://ttaejbnuuvucjdstkdnx.supabase.co; form-action 'none'; base-uri 'none'"><title>แบบประเมินระบบหมูอินเตอร์</title><link rel="stylesheet" href="./form-v11.css"><script src="./form-v11.js" defer></script></head>
+<body><main>
+<header class="card intro">
+  <img src="./logo.webp" width="54" height="54" alt="" decoding="async">
+  <p class="eyebrow">หมูอินเตอร์ · ระบบ 01</p>
+  <h1>แบบประเมินความคิดเห็นต่อระบบบริหารยอดขายเครือ MSP</h1>
+  <p>แบบประเมินนี้ใช้ศึกษาความคิดเห็นต่อระบบและรวบรวมข้อเสนอแนะเพื่อปรับปรุงระบบ โปรดตอบตามสิ่งที่ท่านได้เห็นจากการสาธิตหรือได้ทดลองใช้จริง</p>
+  <p class="required-note"><b aria-hidden="true">*</b> ข้อที่ต้องตอบ</p>
+</header>
+<p id="loading" role="status">กำลังโหลดแบบประเมิน…</p>
+<form id="survey" hidden>
+  <section class="card" aria-labelledby="group1"><h2 id="group1">ส่วนที่ 1 ข้อมูลผู้ตอบ</h2>
+    <fieldset><legend>บทบาท <b aria-label="จำเป็น">*</b></legend><div id="roles"></div></fieldset>
+    <fieldset><legend>ลักษณะการประเมิน <b aria-label="จำเป็น">*</b></legend><div id="modes"></div></fieldset>
+    <fieldset><legend>ชื่อ–นามสกุล <span class="optional">(ไม่บังคับ)</span></legend>
+      <p class="helper" id="privacy">เว้นว่างได้ทั้งสองช่อง หากระบุชื่อ ผู้จัดแบบประเมินอาจใช้เพื่อติดตามข้อเสนอแนะ ชื่อจะไม่แสดงในผลสรุป</p>
+      <div class="names"><label>ชื่อ<input name="given_name" autocomplete="given-name" maxlength="80" aria-describedby="privacy"></label><label>นามสกุล<input name="family_name" autocomplete="family-name" maxlength="80" aria-describedby="privacy"></label></div>
+    </fieldset>
   </section>
-  <section data-step="1" hidden><div class="stage-label">ส่วนที่ 2 จาก 4</div><h2 tabindex="-1">คำถามกลาง</h2><p class="helper scale-note">1 = น้อยที่สุด · 2 = น้อย · 3 = ปานกลาง · 4 = มาก · 5 = มากที่สุด<br>ถ้าไม่ได้ทดลองหรือไม่เกี่ยวข้อง เลือกสถานะนั้นแทนคะแนน</p><div id="common"></div></section>
-  <section data-step="2" hidden><div class="stage-label">ส่วนที่ 3 จาก 4</div><h2 id="role-heading" tabindex="-1">คำถามเฉพาะบทบาท</h2><p class="helper scale-note">ให้คะแนน 1–5 จากสิ่งที่คุณเห็นหรือทดลอง หากไม่แน่ใจให้เลือก “ยังไม่ได้ทดลอง”</p><div id="role-questions"></div></section>
-  <section data-step="3" hidden><div class="stage-label">ส่วนที่ 4 จาก 4</div><h2 tabindex="-1">ข้อเสนอแนะ</h2><p class="helper">ตอบเท่าที่สะดวก ไม่ต้องระบุชื่อบุคคลหรือข้อมูลลูกค้า</p><div id="comments"></div></section>
-  <div class="actions"><button type="button" class="secondary" id="back" hidden>ย้อนกลับ</button><button type="button" id="next">ถัดไป <span aria-hidden="true">→</span></button><button type="submit" id="send" hidden>ส่งแบบประเมิน</button></div>
- </form>
- <section id="done" hidden><p class="stage-label">ส่งสำเร็จ</p><h2 tabindex="-1">บันทึกคำตอบแล้ว</h2><p>ขอบคุณที่ช่วยบอกว่าส่วนไหนควรปรับต่อครับ</p><p class="helper">รหัสอ้างอิงการส่ง: <code id="receipt"></code></p></section>
-</article>
-</main>
-<footer class="wrap foot">ระบบบริหารยอดขายเครือ MSP <span>หมูอินเตอร์</span></footer>
-</body></html>
+  <section class="card section-head" aria-labelledby="group2"><h2 id="group2">ส่วนที่ 2 การประเมินระบบ</h2>
+    <p>โปรดระบุระดับความเห็นด้วยต่อข้อความแต่ละข้อ</p>
+    <dl class="scale"><div><dt>1</dt><dd>ไม่เห็นด้วยอย่างยิ่ง</dd></div><div><dt>2</dt><dd>ไม่เห็นด้วย</dd></div><div><dt>3</dt><dd>เป็นกลาง</dd></div><div><dt>4</dt><dd>เห็นด้วย</dd></div><div><dt>5</dt><dd>เห็นด้วยอย่างยิ่ง</dd></div></dl>
+    <p class="helper">“ยังไม่ได้ทดลอง” และ “ไม่เกี่ยวข้องกับบทบาท” ไม่นำมาคำนวณคะแนน</p>
+  </section>
+  <div id="common"></div>
+  <section aria-labelledby="role-heading">
+    <div class="card section-head"><h2 id="role-heading">ข้อประเมินตามบทบาท</h2><p id="role-hint">เลือกบทบาทในส่วนที่ 1 เพื่อแสดงข้อประเมิน</p></div>
+    <div id="role-questions"></div>
+  </section>
+  <section class="card" aria-labelledby="group3"><h2 id="group3">ส่วนที่ 3 ข้อเสนอแนะ <span class="optional">(ไม่บังคับ)</span></h2><p class="helper">โปรดไม่ระบุชื่อบุคคลหรือข้อมูลลูกค้าในข้อเสนอแนะ</p><div id="comments"></div></section>
+  <p id="alert" role="alert" hidden></p>
+  <div class="actions"><button id="send" type="submit">ส่งแบบประเมิน</button></div>
+</form>
+<section id="done" class="card" hidden><h2 tabindex="-1">บันทึกคำตอบแล้ว</h2><p>ขอบคุณที่สละเวลาตอบแบบประเมิน</p><p class="helper">รหัสอ้างอิงการส่ง: <code id="receipt"></code></p></section>
+</main></body></html>
