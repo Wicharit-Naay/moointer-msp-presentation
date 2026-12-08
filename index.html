@@ -6,9 +6,16 @@
 <title>MSP · ระบบ 01 ระบบบริหารยอดขายเครือ MSP</title>
 <link rel="preload" href="assets/fonts/prompt-thai-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css?v=1">
-<link rel="stylesheet" href="assets/css/red.css?v=16">
+<link rel="stylesheet" href="assets/css/red.css?v=17">
 </head>
 <body>
+<svg class="logo-filters" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs><filter id="idc-white-to-alpha" color-interpolation-filters="sRGB">
+    <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -0.3333 -0.3333 -0.3334 0 1"/>
+    <feComponentTransfer result="idc-mask"><feFuncA type="linear" slope="6" intercept="-0.25"/></feComponentTransfer>
+    <feComposite in="SourceGraphic" in2="idc-mask" operator="in"/>
+  </filter></defs>
+</svg>
 <div class="progress" aria-hidden="true"><i id="bar"></i></div>
 <div class="hint" id="hint">หมุนจอเป็นแนวนอนเพื่อการแสดงผลที่ดีที่สุด</div>
 <main class="viewport" id="vp">
@@ -18,7 +25,7 @@
 <section class="slide r-cover" data-title="หน้าปก">
   <i class="sun"></i>
   <div class="cv">
-    <div class="logos rv bl"><img class="m" src="assets/img/moo-inter-logo.webp" alt="หมูอินเตอร์ MSP Interfood"><span>×</span><img class="i" src="assets/img/idc-company-logo.jpeg" alt="บริษัท อินเทลลิเจนท์ ดี.ซี จำกัด (IDC)"></div>
+    <div class="logos rv bl"><img class="m" src="assets/img/moo-inter-logo.webp" alt="หมูอินเตอร์ MSP Interfood"><span>×</span><span class="idc-logo"><img class="i" src="assets/img/idc-company-logo.jpeg" alt="บริษัท อินเทลลิเจนท์ ดี.ซี จำกัด (IDC)"></span></div>
     <span class="pill kick rv" style="--d:250">ข้อเสนอโครงการ · ระบบ 01</span>
     <h1 class="rv" style="--d:400">ระบบบริหารยอดขาย<br>เครือ MSP<em>ด้วย AI</em></h1>
     <p class="sub rv" style="--d:550">จากเอกสารปิดกะ สู่รายงานยอดขายรายสาขา</p>
@@ -116,7 +123,7 @@
 
 <section class="slide r-end" data-title="ขอบคุณ">
   <i class="sun" aria-hidden="true"></i>
-  <div class="logos"><img class="m" src="assets/img/moo-inter-logo.webp" alt="หมูอินเตอร์ MSP Interfood"><span aria-hidden="true">×</span><img class="i" src="assets/img/idc-company-logo.jpeg" alt="บริษัท อินเทลลิเจนท์ ดี.ซี จำกัด (IDC)"></div>
+  <div class="logos"><img class="m" src="assets/img/moo-inter-logo.webp" alt="หมูอินเตอร์ MSP Interfood"><span aria-hidden="true">×</span><span class="idc-logo"><img class="i" src="assets/img/idc-company-logo.jpeg" alt="บริษัท อินเทลลิเจนท์ ดี.ซี จำกัด (IDC)"></span></div>
   <h2>ขอบคุณครับ</h2>
   <p>ระบบ 01 · ระบบบริหารยอดขายเครือ MSP</p>
   <div class="mlink"><a href="https://wicharit-naay.github.io/moointer-msp-presentation/manual/#slide-1" target="_blank" rel="noopener" aria-label="เปิดคู่มือการใช้งาน หน้า 1 ในแท็บใหม่">เปิดคู่มือการใช้งาน <i aria-hidden="true">↗</i></a></div>

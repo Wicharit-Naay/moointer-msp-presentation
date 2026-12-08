@@ -13,6 +13,10 @@
 .logos .m{width:360px;filter:drop-shadow(0 8px 16px rgba(200,20,20,.18))}
 .logos span{font-size:46px;font-weight:300;color:#c9a2a0}
 .logos .i{width:120px}
+/* Keep the original company artwork and mask only the pale JPEG backdrop. */
+.logo-filters{position:absolute;pointer-events:none}
+.logos .idc-logo{position:relative;display:block;flex:0 0 184px;height:186px;overflow:hidden}
+.logos .idc-logo .i{position:absolute;left:-40px;top:-35px;width:260px;height:260px;max-width:none;filter:url(#idc-white-to-alpha)}
 .r-cover .kick{margin-top:44px;height:50px;padding:0 26px;font-size:22px;color:#c8161d;background:#fff;border:2px solid #ffc9c3}
 .r-cover h1{margin:22px 0 0;font-size:84px;line-height:1.13;font-weight:800;color:#3a0d10}
 .r-cover h1 em{font-style:normal;margin-left:18px;background:linear-gradient(90deg,#e1191f,#ff6a5f);-webkit-background-clip:text;background-clip:text;color:transparent}
