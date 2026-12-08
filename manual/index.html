@@ -9,6 +9,13 @@
 <link rel="stylesheet" href="assets/css/red.css?v=7">
 <link rel="stylesheet" href="assets/css/manual.css?v=5">
 <style>
+.m-send-docs .rev-doc-pair{position:absolute;left:75px;top:150px;width:750px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.m-send-docs .rev-doc-pair figure{margin:0;min-width:0;text-align:center}
+.m-send-docs .rev-doc-pair img{display:block;width:100%;height:700px;object-fit:contain;box-sizing:border-box;background:#fff;border:6px solid #fff;border-radius:22px;box-shadow:0 18px 40px #5c10152e}
+.m-send-docs .rev-doc-pair figcaption{margin-top:13px;font-size:21px;line-height:1.35;font-weight:700;color:#5c1015}
+.m-send-docs .mm-steps.rev-steps{left:875px;top:174px;width:925px}
+.m-send-docs .rev-steps li{font-size:25px;padding-top:15px;padding-bottom:16px}
+.m-send-docs .rev-steps li b{font-size:29px}
 /* Match the main presentation's original IDC logo and transparent backdrop. */
 .logo-filters{position:absolute;pointer-events:none}
 .logos .idc-logo{position:relative;display:block;flex:0 0 184px;height:186px;overflow:hidden}
@@ -143,13 +150,16 @@
   </ol>
 </section>
 
-<section class="slide" data-title="1.3 การถ่ายภาพและส่งเอกสาร">
+<section class="slide m-send-docs" data-title="1.3 การถ่ายภาพและส่งเอกสาร">
   <header class="hd" data-t="1.3 การถ่ายภาพและส่งเอกสาร"></header>
 
-  <figure class="rev-card-image rv z" style="--d:150"><img src="assets/revision/cashier-card.webp" alt="ตัวอย่างการ์ดตรวจตัวเลขในแชท Moointer AI แสดงเงินสดในบิล เงินโอนในบิล ยอดฝาก EDC และยอดถุงเงิน"><figcaption>ตัวอย่างการ์ดตรวจตัวเลขใน LINE</figcaption></figure>
+  <div class="rev-doc-pair rv z" style="--d:150">
+    <figure><img src="assets/revision/cashier-sent-documents.webp" alt="ตัวอย่างรูปเอกสารปิดกะที่ส่งผ่านห้องแชท LINE"><figcaption>รูปเอกสารที่ส่งใน LINE</figcaption></figure>
+    <figure><img src="assets/revision/cashier-card.webp" alt="ตัวอย่างการ์ดตรวจตัวเลขในแชท Moointer AI แสดงเงินสดในบิล เงินโอนในบิล ยอดฝาก EDC และยอดถุงเงิน"><figcaption>ตัวอย่างการ์ดตรวจตัวเลขใน LINE</figcaption></figure>
+  </div>
   <ol class="mm-steps rev-steps">
-    <li class="rv" style="--d:250"><b>เตรียมเอกสารของกะ</b>ใบปิดการขาย (ต้องมีทุกกะ) สลิปฝากเงิน สลิปโอนเงิน สลิป EDC ถุงเงิน บิลค่าใช้จ่าย (ถ้ามี) และใบส่งเงินแคชเชียร์</li>
-    <li class="rv" style="--d:330"><b>ถ่ายภาพเอกสารให้ชัด</b>ให้เห็นครบทั้ง 4 มุมและอ่านตัวเลขได้ ใช้ 1 ภาพต่อเอกสาร 1 ใบ และส่งหลายภาพพร้อมกันได้</li>
+    <li class="rv" style="--d:250"><b>เตรียมเอกสารของกะ</b>ใบปิดการขายหรือใบปิดกะ (ต้องมีทุกกะ) สลิปฝากเงิน สลิปโอนเงิน สลิป EDC ถุงเงิน และบิลค่าใช้จ่าย (ถ้ามี)</li>
+    <li class="rv" style="--d:330"><b>ถ่ายภาพเอกสารให้ชัด</b>ถ่ายให้เห็นครบทั้ง 4 มุม ไม่ถ่ายย้อนแสง และตรวจว่าไม่มีแสงสะท้อนหรือภาพเบลอจนอ่านตัวเลขไม่ได้ ใช้ 1 ภาพต่อเอกสาร 1 ใบ และส่งหลายภาพพร้อมกันได้</li>
     <li class="rv" style="--d:410"><b>ดูข้อความตอบรับจากระบบ</b>ระบบจะแจ้งจำนวนภาพ ยอดที่อ่านได้ และสถานะของเอกสาร</li>
     <li class="rv" style="--d:490"><b>กรณีเอกสารไม่ครบ</b>ส่งรูปเอกสารที่ขาดผ่านช่องแชท Moointer AI</li>
     <li class="rv" style="--d:570"><b>ตรวจสอบตัวเลขบนการ์ด</b>เทียบตัวเลขบนการ์ดกับเอกสารต้นทางก่อนยืนยัน</li>
