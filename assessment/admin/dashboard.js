@@ -39,7 +39,7 @@ function render(d){
  function metric(label,n){const a=node('article','','panel metric');a.append(node('span',label),node('strong',num.format(n)));return a;}
  $('counts').replaceChildren(metric('ผู้ตอบทั้งหมด',d.count),...d.roles.map(x=>metric(x.label,x.count)));
  $('scores').replaceChildren(...d.roles.map(r=>{const x=node('article','','panel');x.append(node('h3',r.label));r.questions.forEach((q,i)=>{
- const t=node('div','','row');t.append(node('span',(i+1)+'. '+q.label),node('strong',q.mean===null?'–':mean.format(q.mean)));
+ const t=node('div','','row');t.append(node('span',(i+1)+'. '+q.label.replaceAll('\u0e41\u0e0a\u0e15','แชท')),node('strong',q.mean===null?'–':mean.format(q.mean)));
  const m=node('meter');m.min=0;m.max=5;m.value=q.mean??0;m.setAttribute('aria-label',q.mean===null?'ยังไม่มีคะแนน':'คะแนนเฉลี่ย '+mean.format(q.mean)+' จาก 5');
  t.append(m,node('span',q.n?num.format(q.n)+' คน':'ยังไม่มีคะแนน','meta'));x.append(t);
  });return x;}));
