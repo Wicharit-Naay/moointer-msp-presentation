@@ -1,28 +1,28 @@
-<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f0ed"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://ttaejbnuuvucjdstkdnx.supabase.co; form-action 'none'; base-uri 'none'"><title>แบบประเมินระบบหมูอินเตอร์</title><link rel="stylesheet" href="./form-v11.css"><script src="./form-v11-descending.js" defer></script></head>
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f0ed"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://ttaejbnuuvucjdstkdnx.supabase.co; form-action 'none'; base-uri 'none'"><title>แบบประเมินความพึงพอใจของผู้ใช้งานระบบ MooInter</title><link rel="stylesheet" href="./form-v20.css"><script src="./form-v20.js" defer></script></head>
 <body><main>
 <header class="card intro">
   <img src="./logo.webp" width="54" height="54" alt="" decoding="async">
   <p class="eyebrow">หมูอินเตอร์ · ระบบ 01</p>
-  <h1>แบบประเมินความคิดเห็นต่อระบบบริหารยอดขายเครือ MSP</h1>
-  <p>แบบประเมินนี้ใช้ศึกษาความคิดเห็นต่อระบบและรวบรวมข้อเสนอแนะเพื่อปรับปรุงระบบ โปรดตอบตามสิ่งที่ท่านได้เห็นจากการสาธิตหรือได้ทดลองใช้จริง</p>
+  <h1>แบบประเมินความพึงพอใจของผู้ใช้งานระบบ MooInter</h1>
+  <p>แบบประเมินนี้จัดทำขึ้นเพื่อรวบรวมความคิดเห็นสำหรับปรับปรุงระบบ MooInter กรุณาตอบตามประสบการณ์ใช้งานจริง โดยไม่ต้องระบุชื่อ–นามสกุล</p>
   <p class="required-note"><b aria-hidden="true">*</b> ข้อที่ต้องตอบ</p>
 </header>
 <p id="loading" role="status">กำลังโหลดแบบประเมิน…</p>
 <form id="survey" hidden>
-  <section class="card" aria-labelledby="group1"><h2 id="group1">ส่วนที่ 1 ข้อมูลผู้ตอบ</h2>
-    <fieldset><legend>บทบาท <b aria-label="จำเป็น">*</b></legend><div id="roles"></div></fieldset>
-    <fieldset><legend>ลักษณะการประเมิน <b aria-label="จำเป็น">*</b></legend><div id="modes"></div></fieldset>
+  <section class="card" aria-labelledby="group1"><h2 id="group1">ส่วนที่ 1 ข้อมูลทั่วไป</h2>
+    <fieldset><legend>เพศ <b aria-label="จำเป็น">*</b></legend><div id="genders"></div></fieldset>
+    <fieldset><legend>ตำแหน่ง <b aria-label="จำเป็น">*</b></legend><div id="positions"></div>
+      <label id="other-label" class="open-label" hidden>โปรดระบุตำแหน่ง <b aria-label="จำเป็น">*</b><input id="other" name="position_other" type="text" maxlength="80" autocomplete="off"></label></fieldset>
   </section>
-  <section class="card section-head" aria-labelledby="group2"><h2 id="group2">ส่วนที่ 2 การประเมินระบบ</h2>
-    <p>โปรดระบุระดับความเห็นด้วยต่อข้อความแต่ละข้อ</p>
-    <dl class="scale"><div><dt>5</dt><dd>เห็นด้วยอย่างยิ่ง</dd></div><div><dt>4</dt><dd>เห็นด้วย</dd></div><div><dt>3</dt><dd>เป็นกลาง</dd></div><div><dt>2</dt><dd>ไม่เห็นด้วย</dd></div><div><dt>1</dt><dd>ไม่เห็นด้วยอย่างยิ่ง</dd></div></dl>
+  <section class="card section-head" aria-labelledby="group2"><h2 id="group2">ส่วนที่ 2 ความพึงพอใจต่อคุณภาพของระบบ</h2>
+    <p>ระดับความพึงพอใจ</p>
+    <dl class="scale"><div><dt>5</dt><dd>มากที่สุด</dd></div><div><dt>4</dt><dd>มาก</dd></div><div><dt>3</dt><dd>ปานกลาง</dd></div><div><dt>2</dt><dd>น้อย</dd></div><div><dt>1</dt><dd>น้อยที่สุด</dd></div></dl>
   </section>
   <div id="common"></div>
-  <section aria-labelledby="role-heading">
-    <div class="card section-head"><h2 id="role-heading">ข้อประเมินตามบทบาท</h2><p id="role-hint">เลือกบทบาทในส่วนที่ 1 เพื่อแสดงข้อประเมิน</p></div>
-    <div id="role-questions"></div>
+  <section aria-labelledby="group3"><div class="card section-head"><h2 id="group3">ส่วนที่ 3 ความพึงพอใจโดยรวมและข้อเสนอแนะ</h2></div>
+    <div id="overall"></div>
+    <div class="card"><h3>ข้อเสนอแนะ <span class="optional">(ไม่บังคับ)</span></h3><p class="helper">โปรดไม่ระบุชื่อบุคคลหรือข้อมูลลูกค้าในข้อเสนอแนะ</p><div id="comments"></div></div>
   </section>
-  <section class="card" aria-labelledby="group3"><h2 id="group3">ส่วนที่ 3 ข้อเสนอแนะ <span class="optional">(ไม่บังคับ)</span></h2><p class="helper">โปรดไม่ระบุชื่อบุคคลหรือข้อมูลลูกค้าในข้อเสนอแนะ</p><div id="comments"></div></section>
   <p id="alert" role="alert" hidden></p>
   <div class="actions"><button id="send" type="submit">ส่งแบบประเมิน</button></div>
 </form>
