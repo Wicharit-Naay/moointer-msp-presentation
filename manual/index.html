@@ -48,8 +48,14 @@
   .manual-folio { bottom: 228px; }
 }
 @media print { .manual-folio { bottom: 26px; } }
-.m-verify-card .rev-verify-shot{position:absolute;left:135px;top:147px;width:570px;height:814px;margin:0;display:grid;place-items:center}
-.m-verify-card .rev-verify-shot img{box-sizing:content-box;display:block;width:auto;max-width:calc(100% - 22px);height:792px;object-fit:contain;border:11px solid #10191f;border-radius:48px;background:#fff;box-shadow:0 18px 40px #5c10152e}
+.m-verify-card .rev-verify-shot{position:absolute;left:135px;top:139px;width:570px;height:824px;margin:0;display:grid;place-items:center}
+.m-verify-card .rev-ios{width:368px;box-sizing:border-box;overflow:hidden;border:10px solid #10191f;border-radius:53px;background:#fff;box-shadow:0 0 0 3px #bbd2e8,0 7px 0 2px #a3bdd6,0 18px 40px #5c101526}
+.m-verify-card .rev-ios-status{position:relative;display:flex;align-items:center;justify-content:space-between;height:43px;padding:0 19px;color:#10191f;font:700 13px/1 system-ui,sans-serif}
+.m-verify-card .rev-ios-status::after{content:"";position:absolute;left:50%;top:9px;transform:translateX(-50%);width:89px;height:24px;border-radius:24px;background:#080b0e}
+.m-verify-card .rev-ios-icons{display:block;width:57px;height:15px}
+.m-verify-card .rev-ios img{display:block;width:100%;height:auto}
+.m-verify-card .rev-ios-footer{display:grid;place-items:center;height:27px;background:#fff}
+.m-verify-card .rev-ios-footer::before{content:"";width:104px;height:5px;border-radius:9px;background:#10191f}
 .m-verify-card .mm-cards.rev-cases{left:760px;top:230px;width:1045px;grid-template-columns:minmax(0,1fr);gap:28px}
 .m-verify-card .mm-cards.rev-cases article{min-height:0;padding:32px 38px}
 .m-verify-card .mm-cards.rev-cases h4{margin-bottom:14px}
@@ -177,7 +183,11 @@
 <section class="slide m-verify-card" data-title="1.4 ตรวจสอบและยืนยันยอดบนการ์ด">
   <header class="hd" data-t="1.4 ตรวจสอบและยืนยันยอดบนการ์ด"></header>
   <figure class="rev-verify-shot rv z" style="--d:120">
-    <img src="assets/revision/cashier-verify-card.png" alt="ตัวอย่างการ์ดตรวจสอบยอดในแชท Moointer AI พร้อมช่องตัวเลขและปุ่มยอดถูกต้อง">
+    <div class="rev-ios">
+      <div class="rev-ios-status" aria-hidden="true"><span>20:34</span><svg class="rev-ios-icons" viewBox="0 0 60 16" fill="currentColor"><path d="M1 13h3V9H1zm5 0h3V7H6zm5 0h3V5h-3zm5 0h3V2h-3z"/><path d="M22 5q7-6 14 0l-2 2q-5-4-10 0zm3 3q4-3 8 0l-2 2q-2-2-4 0zm3 3 1 2 2-2z"/><rect x="40" y="3" width="16" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="42" y="5" width="12" height="6" rx="1"/><path d="M57 6h2v4h-2z"/></svg></div>
+      <img src="assets/revision/cashier-verify-card.png" alt="ตัวอย่างการ์ดตรวจสอบยอดในแชท Moointer AI พร้อมช่องตัวเลขและปุ่มยอดถูกต้อง">
+      <div class="rev-ios-footer" aria-hidden="true"></div>
+    </div>
   </figure>
   <div class="mm-cards rev-cases">
     <article class="rv" style="--d:180"><h4><i>1</i>ตัวเลขบนการ์ดถูกต้อง</h4><p>กดปุ่ม <strong>“ยอดถูกต้อง”</strong></p></article>
