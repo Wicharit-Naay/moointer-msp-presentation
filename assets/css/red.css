@@ -215,3 +215,7 @@
 .r-dash .rf li{font-size:23px}
 .r-dash .rf li b{font-size:25px}
 .r-sec .cts{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sys-01{top:490px}
+.sys-01 article{height:420px}
+.sys-01 h4{margin:28px 0 14px}
+.sys-01 p{font-size:25px}
