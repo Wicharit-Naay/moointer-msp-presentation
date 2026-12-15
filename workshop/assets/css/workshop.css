@@ -206,3 +206,11 @@ q{quotes:none;font-weight:700;color:#c8161d}
 .w-doclink:hover{transform:translateY(-3px)}
 .w-cardlink{display:inline-block;margin-top:12px;font-size:20px;font-weight:700;color:#c8161d;text-decoration:none;border-bottom:2px solid #f5c9c4}
 .w-cardlink:hover{border-color:#c8161d}
+.w-dlinks{position:absolute;right:130px;top:720px;width:560px;display:flex;flex-direction:column;align-items:stretch;gap:18px}
+.w-dlinks .w-doclink{position:static;justify-content:space-between}
+.w-doclink.pdf{background:#5c1015;color:#fff}
+.w-doclink.pdf i{background:#fff;color:#5c1015}
+.w-tocpdf{position:absolute;left:110px;top:700px;width:1700px;display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.w-tocpdf a{display:flex;align-items:center;justify-content:center;height:64px;border-radius:999px;background:#fff;border:2px solid #f2c4bf;color:#c8161d;font-size:23px;font-weight:700;text-decoration:none;box-shadow:0 10px 24px rgba(200,22,29,.08)}
+.w-tocpdf a:hover{border-color:#c8161d}
+.w-dlinks{top:770px}
