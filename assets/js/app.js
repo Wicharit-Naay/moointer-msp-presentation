@@ -16,7 +16,7 @@ $$('.hd').forEach(h => {
 });
 
 /* Start narration on click and pause when leaving any demo slide. */
-$('video[data-demo]').forEach(video => {
+$$('video[data-demo]').forEach(video => {
   const slide = video.closest('.slide');
   const button = $('[data-demo-voice]', slide);
   const progress = $('[data-demo-progress]', slide);
