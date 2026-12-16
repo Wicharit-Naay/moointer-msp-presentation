@@ -8,6 +8,32 @@
 <link rel="stylesheet" href="assets/css/style.css?v=1">
 <link rel="stylesheet" href="assets/css/red.css?v=7">
 <link rel="stylesheet" href="assets/css/workshop.css?v=1">
+<style>
+.ctrl #workshopPrintBtn{width:auto;min-width:44px;padding:0 11px;display:inline-flex;align-items:center;gap:6px;border-radius:999px;font:inherit;font-size:13px}
+#workshopPrintBtn:disabled{opacity:.6;cursor:wait}
+@media screen and (max-width:440px){
+  .ctrl{right:8px;max-width:calc(100% - 16px);gap:2px}
+  .ctrl button{width:36px}
+  .ctrl .num{min-width:52px}
+  .ctrl .sep{margin:0 1px}
+  .ctrl #workshopPrintBtn{padding:0 7px;gap:3px}
+}
+@page{size:A4 landscape;margin:8mm}
+@media print{
+  html,body{width:auto;height:auto;min-height:0;overflow:visible;background:#fff}
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #vp,#stage,#zoomer{position:static;width:auto;height:auto;min-height:0;overflow:visible;transform:none!important;box-shadow:none;display:block;will-change:auto;background:none}
+  .ctrl,.brand,.progress,.hint,.pal,.zpill,.ovw,.ink{display:none!important}
+  .logo-filters{position:absolute}
+  #zoomer>section.slide{
+    display:block;position:relative;inset:auto;width:1920px;height:1080px;
+    margin:0 auto;zoom:.55;opacity:1;visibility:visible;transform:none!important;
+    transition:none;z-index:auto;break-inside:avoid;break-after:page;
+  }
+  #zoomer>section.slide:last-of-type{break-after:auto}
+  #zoomer>section.slide .rv{opacity:1;animation:none!important;filter:none}
+}
+</style>
 </head>
 <body>
 <svg class="logo-filters" width="0" height="0" aria-hidden="true" focusable="false">
@@ -167,7 +193,7 @@
   <i class="sep"></i>
   <button id="ovBtn" aria-label="ภาพรวมสไลด์ (O)"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button>
   <button id="fsBtn" aria-label="เต็มจอ (F)"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
-  <button id="printBtn" aria-label="พิมพ์ / บันทึก PDF" title="พิมพ์ / บันทึก PDF"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="7" rx="1"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/></svg></button>
+  <button type="button" id="workshopPrintBtn" aria-label="พิมพ์หรือบันทึก PDF ทุกหน้า" title="พิมพ์หรือบันทึก PDF ทุกหน้า"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="7" rx="1"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/></svg><span>PDF</span></button>
 </nav>
 <div class="brand">MooInter Workshop 1–3 — ← → เปลี่ยนหน้า · F เต็มจอ · O ภาพรวม · P ปากกา · Z ซูม</div>
 <div class="pal" id="pal" role="toolbar" aria-label="เครื่องมือปากกา">
@@ -192,6 +218,18 @@
   <div class="grid" id="grid"></div>
 </div>
 <script>
+const workshopPrintButton = document.getElementById('workshopPrintBtn');
+workshopPrintButton.addEventListener('click', async () => {
+  workshopPrintButton.disabled = true;
+  try {
+    const images = Array.from(document.querySelectorAll('#zoomer > section.slide img'));
+    images.forEach(image => { image.loading = 'eager'; });
+    await Promise.allSettled([document.fonts.ready, ...images.map(image => image.decode())]);
+    window.print();
+  } finally {
+    workshopPrintButton.disabled = false;
+  }
+});
 document.querySelectorAll('#zoomer > section.slide').forEach((slide, index) => {
   const pageNumber = document.createElement('span');
   pageNumber.className = 'manual-folio';
