@@ -295,7 +295,8 @@
 .cvx .cv-now dd{font-size:28px;padding:16px 20px}
 .cvx .cv-pb li{font-size:29px;padding:13px 0 13px 36px}
 .cvx .cv-pb li::before{top:27px;width:14px;height:14px}
-.cvx .kpi30{margin:0;display:flex;align-items:baseline;gap:14px;color:#fff3b0}
+.cvx .kpi30-pre{margin:8px 0 -18px;font-size:44px;font-weight:800;line-height:1.2;color:#fff3b0}
+.kpi30{margin:0;display:flex;align-items:baseline;gap:14px;color:#fff3b0}
 .cvx .kpi30 b{font-size:170px;line-height:1;font-weight:800}
 .cvx .kpi30 span{font-size:52px;font-weight:800}
 .cvx .cv-goal .big{margin-top:26px;font-size:31px;line-height:1.5}
