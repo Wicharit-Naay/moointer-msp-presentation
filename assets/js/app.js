@@ -15,18 +15,37 @@ $$('.hd').forEach(h => {
     <h2 class="rv f" style="--d:150">${esc(h.dataset.t)}</h2>${h.dataset.tag ? `<p class="rv f" style="--d:300">${esc(h.dataset.tag)}</p>` : ''}`;
 });
 
-/* ---------- demo video ---------- */
-const vid = $('#demo'), progress = $('#vprog');
-function updateVideoProgress() {
-  progress.style.width = vid.duration ? (vid.currentTime / vid.duration * 100) + '%' : '0%';
-}
-vid.addEventListener('timeupdate', updateVideoProgress);
-vid.addEventListener('seeked', updateVideoProgress);
-const demoSlide = vid.closest('.slide');
-new MutationObserver(() => {
-  if (demoSlide.classList.contains('on')) { if (vid.paused && !reduce) vid.play().catch(() => {}); }
-  else if (!vid.paused) vid.pause();
-}).observe(demoSlide, { attributes: true, attributeFilter: ['class'] });
+/* Start narration on click and pause when leaving any demo slide. */
+$('video[data-demo]').forEach(video => {
+  const slide = video.closest('.slide');
+  const button = $('[data-demo-voice]', slide);
+  const progress = $('[data-demo-progress]', slide);
+  const syncVoice = () => {
+    const on = !video.muted && video.volume > 0;
+    button.classList.toggle('on', on);
+    button.setAttribute('aria-pressed', String(on));
+    button.querySelector('span').textContent = on ? 'ปิดเสียงพากย์' : 'เปิดเสียงพากย์';
+  };
+  const syncProgress = () => {
+    progress.style.width = video.duration ? (100 * video.currentTime / video.duration) + '%' : '0%';
+  };
+  video.addEventListener('volumechange', syncVoice);
+  video.addEventListener('timeupdate', syncProgress);
+  video.addEventListener('seeked', syncProgress);
+  button.addEventListener('click', () => {
+    const on = !video.muted && video.volume > 0;
+    video.muted = on;
+    if (!on) {
+      if (video.volume === 0) video.volume = 1;
+      video.play().catch(() => {});
+    }
+    syncVoice();
+  });
+  new MutationObserver(() => {
+    if (!slide.classList.contains('on') && !video.paused) video.pause();
+  }).observe(slide, {attributes:true, attributeFilter:['class']});
+  syncVoice();
+});
 
 /* auto-play muted loop videos while their slide is on */
 document.querySelectorAll('video.auto').forEach(v => {

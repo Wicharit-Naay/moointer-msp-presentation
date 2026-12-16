@@ -34,31 +34,9 @@ FLOWS.forEach((f, idx) => {
     <div class="io out rv r" style="--d:${550 + f.steps.length * 150}"><small>ผลลัพธ์ที่ได้</small>${f.outputs.map(x => `<i>${esc(x)}</i>`).join('')}</div>`;
   slot.before(s);
   if (idx === 0) {
-    const d = document.getElementById('demoTpl').content.firstElementChild.cloneNode(true);
-    slot.before(d);
+    slot.before(document.getElementById('demoTpl').content.cloneNode(true));
   }
 });
 slot.remove();
-// The edited MP4 carries the approved captions and Thai narration.
-const demoVideo = document.getElementById('demo');
-const voiceButton = document.getElementById('voiceBtn');
-function syncVoiceControl() {
-  const on = !demoVideo.muted && demoVideo.volume > 0;
-  voiceButton.classList.toggle('on', on);
-  voiceButton.setAttribute('aria-pressed', String(on));
-  voiceButton.querySelector('span').textContent = on ? 'ปิดเสียงพากย์' : 'เปิดเสียงพากย์';
-}
-demoVideo.addEventListener('volumechange', syncVoiceControl);
-voiceButton.addEventListener('click', () => {
-  const wasOn = !demoVideo.muted && demoVideo.volume > 0;
-  if (wasOn) demoVideo.muted = true;
-  else {
-    if (demoVideo.volume === 0) demoVideo.volume = 1;
-    demoVideo.muted = false;
-    demoVideo.play().catch(() => {});
-  }
-  syncVoiceControl();
-});
-syncVoiceControl();
 document.getElementById('demoTpl').remove();
 }
